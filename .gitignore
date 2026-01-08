@@ -1,0 +1,48 @@
+# Microservices Project
+# Java 21, Spring Boot 4.0.1, Spring Cloud
+
+# Build directories
+target/
+out/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Maven
+.m2/
+dependency-reduced-pom.xml
+
+# Gradle
+.gradle/
+build/
+
+# Logs
+logs/
+*.log
+
+# Spring Boot
+spring-boot-devtools.properties
+
+# Application-specific
+*.bak
+*.tmp
+.env
+local.properties
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Git
+.git/
+.gitignore
+

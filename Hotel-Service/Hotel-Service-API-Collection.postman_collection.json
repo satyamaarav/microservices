@@ -1,0 +1,561 @@
+{
+  "info": {
+    "_postman_id": "hotel-service-collection",
+    "name": "Hotel Service API",
+    "description": "Comprehensive API collection for Hotel Service microservice with MongoDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9092",
+      "type": "string"
+    },
+    {
+      "key": "apiPath",
+      "value": "/api/hotels",
+      "type": "string"
+    },
+    {
+      "key": "hotelId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "hotelName",
+      "value": "Taj Mahal Palace",
+      "type": "string"
+    },
+    {
+      "key": "hotelCity",
+      "value": "Mumbai",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. CREATE OPERATIONS",
+      "item": [
+        {
+          "name": "Create Hotel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Taj Mahal Palace\",\n  \"location\": \"Marine Drive, Mumbai\",\n  \"city\": \"Mumbai\",\n  \"country\": \"India\",\n  \"pricePerNight\": 5000.00,\n  \"totalRooms\": 150,\n  \"availableRooms\": 50,\n  \"rating\": 4.8,\n  \"status\": \"ACTIVE\",\n  \"manager\": \"Mr. Sharma\",\n  \"phoneNumber\": \"9876543210\",\n  \"email\": \"taj@example.com\",\n  \"description\": \"Luxury 5-star hotel with ocean view\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"]
+            },
+            "description": "Create a new hotel with details"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. READ OPERATIONS",
+      "item": [
+        {
+          "name": "Get All Hotels",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"]
+            },
+            "description": "Retrieve all hotels from database"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotel by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/507f1f77bcf86cd799439011",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "507f1f77bcf86cd799439011"]
+            },
+            "description": "Get hotel by MongoDB ObjectId"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotel by Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/name/Taj Mahal Palace",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "name", "Taj Mahal Palace"]
+            },
+            "description": "Get hotel by name"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotels by City",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/city/Mumbai",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "city", "Mumbai"]
+            },
+            "description": "Get all hotels in specific city"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotels by Country",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/country/India",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "country", "India"]
+            },
+            "description": "Get all hotels in specific country"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotels by City and Country",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/location/city/Mumbai/country/India",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "location", "city", "Mumbai", "country", "India"]
+            },
+            "description": "Get hotels by city and country combination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotels by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/status/ACTIVE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "status", "ACTIVE"]
+            },
+            "description": "Get hotels by status (ACTIVE, INACTIVE, MAINTENANCE)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotels by Minimum Rating",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/rating/4.0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "rating", "4.0"]
+            },
+            "description": "Get hotels with rating greater than or equal to specified value"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotels by Price Range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/price?minPrice=1000&maxPrice=5000",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "price"],
+              "query": [
+                {
+                  "key": "minPrice",
+                  "value": "1000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "5000"
+                }
+              ]
+            },
+            "description": "Get hotels within specified price range"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Hotels with Available Rooms",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/rooms/10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "rooms", "10"]
+            },
+            "description": "Get hotels with more than specified number of available rooms"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Total Hotel Count",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/count",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "count"]
+            },
+            "description": "Get total number of hotels in database"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. UPDATE OPERATIONS",
+      "item": [
+        {
+          "name": "Update Complete Hotel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Taj Mahal Palace Updated\",\n  \"location\": \"Marine Drive, South Mumbai\",\n  \"city\": \"Mumbai\",\n  \"country\": \"India\",\n  \"pricePerNight\": 5500.00,\n  \"totalRooms\": 160,\n  \"availableRooms\": 60,\n  \"rating\": 4.9,\n  \"status\": \"ACTIVE\",\n  \"manager\": \"Mr. Sharma\",\n  \"phoneNumber\": \"9876543210\",\n  \"email\": \"taj@example.com\",\n  \"description\": \"Updated luxury 5-star hotel\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/507f1f77bcf86cd799439011",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "507f1f77bcf86cd799439011"]
+            },
+            "description": "Update all hotel fields"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Hotel Price",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/507f1f77bcf86cd799439011/price?price=5500.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "507f1f77bcf86cd799439011", "price"],
+              "query": [
+                {
+                  "key": "price",
+                  "value": "5500.00"
+                }
+              ]
+            },
+            "description": "Update only hotel price per night"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Hotel Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/507f1f77bcf86cd799439011/status?status=MAINTENANCE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "507f1f77bcf86cd799439011", "status"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "MAINTENANCE"
+                }
+              ]
+            },
+            "description": "Update hotel status (ACTIVE, INACTIVE, MAINTENANCE)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Hotel Rating",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/507f1f77bcf86cd799439011/rating?rating=4.9",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "507f1f77bcf86cd799439011", "rating"],
+              "query": [
+                {
+                  "key": "rating",
+                  "value": "4.9"
+                }
+              ]
+            },
+            "description": "Update hotel rating (0-5)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Available Rooms",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/507f1f77bcf86cd799439011/rooms?rooms=80",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "507f1f77bcf86cd799439011", "rooms"],
+              "query": [
+                {
+                  "key": "rooms",
+                  "value": "80"
+                }
+              ]
+            },
+            "description": "Update number of available rooms"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. DELETE OPERATIONS",
+      "item": [
+        {
+          "name": "Delete Hotel by ID",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/507f1f77bcf86cd799439011",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "507f1f77bcf86cd799439011"]
+            },
+            "description": "Delete hotel by MongoDB ObjectId"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Hotel by Name",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/name/Taj Mahal Palace",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "name", "Taj Mahal Palace"]
+            },
+            "description": "Delete hotel by name"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete All Hotels",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"]
+            },
+            "description": "Delete all hotels from database (Use with caution!)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. VALIDATION ENDPOINTS",
+      "item": [
+        {
+          "name": "Validate Hotel Name",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/validate/name?name=Taj Mahal Palace",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "validate", "name"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Taj Mahal Palace"
+                }
+              ]
+            },
+            "description": "Validate hotel name (2-100 characters)"
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Email",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/validate/email?email=taj@example.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "validate", "email"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "taj@example.com"
+                }
+              ]
+            },
+            "description": "Validate email address format"
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Phone Number",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/validate/phone?phone=9876543210",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "validate", "phone"],
+              "query": [
+                {
+                  "key": "phone",
+                  "value": "9876543210"
+                }
+              ]
+            },
+            "description": "Validate phone number (exactly 10 digits)"
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Price",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/validate/price?price=5000.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "validate", "price"],
+              "query": [
+                {
+                  "key": "price",
+                  "value": "5000.00"
+                }
+              ]
+            },
+            "description": "Validate price (must be > 0)"
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Rating",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/validate/rating?rating=4.8",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "validate", "rating"],
+              "query": [
+                {
+                  "key": "rating",
+                  "value": "4.8"
+                }
+              ]
+            },
+            "description": "Validate rating (0-5)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. EXISTENCE CHECK ENDPOINTS",
+      "item": [
+        {
+          "name": "Check if Hotel Exists by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/exists/id/507f1f77bcf86cd799439011",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "exists", "id", "507f1f77bcf86cd799439011"]
+            },
+            "description": "Check if hotel with specific ID exists"
+          },
+          "response": []
+        },
+        {
+          "name": "Check if Hotel Exists by Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/exists/name/Taj Mahal Palace",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "exists", "name", "Taj Mahal Palace"]
+            },
+            "description": "Check if hotel with specific name exists"
+          },
+          "response": []
+        },
+        {
+          "name": "Check if Hotel Exists by Email",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}/exists/email/taj@example.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels", "exists", "email", "taj@example.com"]
+            },
+            "description": "Check if hotel with specific email exists"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. HEALTH & STATUS",
+      "item": [
+        {
+          "name": "Application Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "health"]
+            },
+            "description": "Check if Hotel Service is running and healthy"
+          },
+          "response": []
+        },
+        {
+          "name": "Application Info",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/actuator/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "info"]
+            },
+            "description": "Get application information and metadata"
+          },
+          "response": []
+        },
+        {
+          "name": "Application Metrics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/actuator/metrics",
+              "host": ["{{baseUrl}}"],
+              "path": ["actuator", "metrics"]
+            },
+            "description": "Get application performance metrics"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+

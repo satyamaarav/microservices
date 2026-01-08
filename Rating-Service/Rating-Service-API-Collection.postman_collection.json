@@ -1,0 +1,274 @@
+{
+  "info": {
+    "_postman_id": "rating-service-collection",
+    "name": "Rating Service API",
+    "description": "Comprehensive API collection for Rating Service microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9093",
+      "type": "string"
+    },
+    {
+      "key": "apiPath",
+      "value": "/api/ratings",
+      "type": "string"
+    },
+    {
+      "key": "ratingId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "serviceId",
+      "value": "hotel-123",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "user-456",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. CREATE",
+      "item": [
+        {
+          "name": "Create Rating",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceId\": \"hotel-123\",\n  \"serviceType\": \"HOTEL\",\n  \"ratingValue\": 4.5,\n  \"userId\": \"user-456\",\n  \"userName\": \"John Doe\",\n  \"comment\": \"Great hotel with excellent service\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ratings"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. READ",
+      "item": [
+        {
+          "name": "Get All Ratings",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}", "host": ["{{baseUrl}}"], "path": ["api", "ratings"]}
+          }
+        },
+        {
+          "name": "Get Rating by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/1", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "1"]}
+          }
+        },
+        {
+          "name": "Get Ratings by Service ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/service/hotel-123", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "service", "hotel-123"]}
+          }
+        },
+        {
+          "name": "Get Ratings by Service Type",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/type/HOTEL", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "type", "HOTEL"]}
+          }
+        },
+        {
+          "name": "Get Ratings by User ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/user/user-456", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "user", "user-456"]}
+          }
+        },
+        {
+          "name": "Get Ratings by Status",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/status/ACTIVE", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "status", "ACTIVE"]}
+          }
+        },
+        {
+          "name": "Get Ratings by Range",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/range?minRating=3.0&maxRating=5.0", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "range"], "query": [{"key": "minRating", "value": "3.0"}, {"key": "maxRating", "value": "5.0"}]}
+          }
+        },
+        {
+          "name": "Get Ratings by Service and Range",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/service/hotel-123/range?minRating=3.0&maxRating=5.0", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "service", "hotel-123", "range"], "query": [{"key": "minRating", "value": "3.0"}, {"key": "maxRating", "value": "5.0"}]}
+          }
+        },
+        {
+          "name": "Get Total Rating Count",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/count", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "count"]}
+          }
+        },
+        {
+          "name": "Get Service Rating Count",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/service/hotel-123/count", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "service", "hotel-123", "count"]}
+          }
+        },
+        {
+          "name": "Get User Rating Count",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/user/user-456/count", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "user", "user-456", "count"]}
+          }
+        },
+        {
+          "name": "Get Average Rating for Service",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/service/hotel-123/average", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "service", "hotel-123", "average"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. UPDATE",
+      "item": [
+        {
+          "name": "Update Complete Rating",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"ratingValue\": 4.8,\n  \"comment\": \"Updated: Excellent experience\",\n  \"status\": \"ACTIVE\"\n}"},
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/1", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "1"]}
+          }
+        },
+        {
+          "name": "Update Rating Value",
+          "request": {
+            "method": "PATCH",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/1/value?ratingValue=4.8", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "1", "value"], "query": [{"key": "ratingValue", "value": "4.8"}]}
+          }
+        },
+        {
+          "name": "Update Rating Comment",
+          "request": {
+            "method": "PATCH",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/1/comment?comment=Excellent service", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "1", "comment"], "query": [{"key": "comment", "value": "Excellent service"}]}
+          }
+        },
+        {
+          "name": "Update Rating Status",
+          "request": {
+            "method": "PATCH",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/1/status?status=INACTIVE", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "1", "status"], "query": [{"key": "status", "value": "INACTIVE"}]}
+          }
+        },
+        {
+          "name": "Update Helpful Count",
+          "request": {
+            "method": "PATCH",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/1/helpful?count=10", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "1", "helpful"], "query": [{"key": "count", "value": "10"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. DELETE",
+      "item": [
+        {
+          "name": "Delete Rating by ID",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/1", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "1"]}
+          }
+        },
+        {
+          "name": "Delete All Service Ratings",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/service/hotel-123", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "service", "hotel-123"]}
+          }
+        },
+        {
+          "name": "Delete All Ratings",
+          "request": {
+            "method": "DELETE",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}", "host": ["{{baseUrl}}"], "path": ["api", "ratings"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. VALIDATE",
+      "item": [
+        {
+          "name": "Validate Rating Value",
+          "request": {
+            "method": "POST",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/validate/value?value=4.5", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "validate", "value"], "query": [{"key": "value", "value": "4.5"}]}
+          }
+        },
+        {
+          "name": "Validate Service Type",
+          "request": {
+            "method": "POST",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/validate/type?serviceType=HOTEL", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "validate", "type"], "query": [{"key": "serviceType", "value": "HOTEL"}]}
+          }
+        },
+        {
+          "name": "Validate Comment",
+          "request": {
+            "method": "POST",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/validate/comment?comment=Great service", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "validate", "comment"], "query": [{"key": "comment", "value": "Great service"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. EXISTS CHECK",
+      "item": [
+        {
+          "name": "Check Rating Exists",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/exists/1", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "exists", "1"]}
+          }
+        },
+        {
+          "name": "Check User Already Rated Service",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}{{apiPath}}/exists/service/hotel-123/user/user-456", "host": ["{{baseUrl}}"], "path": ["api", "ratings", "exists", "service", "hotel-123", "user", "user-456"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. HEALTH",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/actuator/health", "host": ["{{baseUrl}}"], "path": ["actuator", "health"]}
+          }
+        }
+      ]
+    }
+  ]
+}
+
