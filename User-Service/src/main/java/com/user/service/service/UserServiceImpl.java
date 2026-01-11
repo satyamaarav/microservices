@@ -4,6 +4,8 @@ import com.user.service.exception.InvalidInputException;
 import com.user.service.exception.UserNotFoundException;
 import com.user.service.model.User;
 import com.user.service.repository.UserRepo;
+import com.user.service.service.impl.IHotelServiceClient;
+import com.user.service.service.impl.IRatingServiceClient;
 import com.user.service.service.impl.UserService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +23,15 @@ import java.util.regex.Pattern;
 public class UserServiceImpl implements UserService {
 
     private final UserRepo userRepo;
+    private final IRatingServiceClient ratingClient;
+    private final IHotelServiceClient hotelClient;
 
+    public UserServiceImpl(IRatingServiceClient ratingClient,
+                           IHotelServiceClient hotelClient,UserRepo userRepo) {
+        this.ratingClient = ratingClient;
+        this.hotelClient = hotelClient;
+        this.userRepo = userRepo;
+    }
     private static final String EMAIL_REGEX = "^[A-Za-z0-9+_.-]+@(.+)$";
     private static final Pattern EMAIL_PATTERN = Pattern.compile(EMAIL_REGEX);
 
@@ -321,5 +331,6 @@ public class UserServiceImpl implements UserService {
 
         return true;
     }
+
 }
 

@@ -5,16 +5,6 @@ spring:
   config:
     import: optional:configserver:http://localhost:9090
 
-  data:
-    mongodb:
-      uri: mongodb://localhost:27017/hotelservice_db
-      # Alternative configuration
-      # host: localhost
-      # port: 27017
-      # database: hotelservice_db
-      # username: root
-      # password: password
-
 logging:
   level:
     root: INFO
